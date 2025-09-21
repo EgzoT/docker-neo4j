@@ -1,0 +1,25 @@
+services:
+  neo4j:
+    image: neo4j:latest
+    restart: on-failure
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_conf:/conf
+      - neo4j_plugins:/plugins
+    expose:
+      - "7474"
+      - "7687"
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+
+volumes:
+  neo4j_data:
+    name: neo4j_data
+  neo4j_logs:
+    name: neo4j_logs
+  neo4j_conf:
+    name: neo4j_conf
+  neo4j_plugins:
+    name: neo4j_plugins
